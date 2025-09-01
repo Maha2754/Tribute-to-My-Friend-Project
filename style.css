@@ -1,0 +1,399 @@
+* {
+  padding: 0px;
+  margin: 0px;
+}
+
+.overall-container {
+  width: 100%;
+  min-height: 100vh;/* vh means Fills screen vertically */
+  background: linear-gradient(135deg, darkblue, #3498db, darkblue);
+  background-size: 200% 200%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* push from top */
+  padding-top: 135px;
+  /* Add padding to push content below navbar */
+  padding-bottom: 20px;
+  /* So content has breathing room at bottom */
+  box-sizing: border-box;
+}
+.navigationbar {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #2c3e50, #3498db, darkblue, #2c3e50, #3498db, darkblue);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  position: fixed;
+  top: 0px;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-checkbox {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+  margin-right: 20px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: white;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+ul {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: row;
+  list-style: none;
+  padding: 0;
+}
+
+.subnav {
+  width: 90%;
+  height: 50px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.navigationbar:hover {
+  background-size: 200% 200%;
+  animation: flow 50s ease infinite;
+  color: #ffffff;
+}
+
+.link:hover {
+  color: black;
+  background-color: #3498db;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.navigationbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  width: 100px;
+  height: 50px;
+  margin-left: 30px;
+}
+
+.logoimage {
+  width: 100px;
+  height: 50px;
+  border-radius: 20px;
+}
+
+@keyframes flow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.content {
+  width: 500px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.heading {
+  font-weight: bold;
+  background: linear-gradient(90deg, #ffffff, #f0f8ff, #ffd700);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid rgba(255, 255, 255, 0.7);
+  width: 0;
+  animation: typing 10s steps(30, end) forwards, blink 0.7s step-end infinite;
+  animation-iteration-count: infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes typing {
+  0% {
+    width: 0%;
+  }
+
+  40%,
+  60% {
+    width: 100%;
+  }
+
+  100% {
+    width: 0%;
+  }
+}
+
+@keyframes blink {
+
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: white;
+  }
+}
+
+.para {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  color: white;
+  font-size: 25px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.backgroundimage {
+  width: 300px;
+  height: 350px;
+  border-radius: 20px;
+  border: 1px solid black;
+  box-shadow: 10px 10px 4px;
+  margin-bottom: 10px;
+}
+
+.hover-area {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.para,
+.quote {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* Now, when you hover the image, both will show or below contnet or para and quote willl be show */
+.hover-area:hover .para,
+.hover-area:hover .quote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* tab and mobile page media responsiveness */
+@media (max-width: 768px) {
+  *{
+    margin:0px;
+    padding:0px;
+  }
+  .content {
+    width: 90%;
+    height: auto;
+    margin-top: 0px;
+  }
+
+  .heading {
+    font-size: 22px;
+    background: linear-gradient(90deg, #ffffff, #f0f8ff, #ffd700);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+    border-right: 2px solid rgba(255, 255, 255, 0.7);
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 15px;
+    margin-bottom: 15px;
+
+    animation: typing 10s steps(30, end) forwards, blink 0.7s step-end infinite;
+    animation-iteration-count: infinite;
+  }
+
+  .backgroundimage {
+    width: 90%;
+    height: 500px;
+    box-shadow: 5px 5px 3px;
+  }
+
+  .para {
+    font-size: 18px;
+    padding: 0 10px;
+  }
+
+  .quote {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+
+  .hover-area {
+    width: 100%;
+  }
+
+  .overall-container {
+    padding-top: 100px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .navigationbar {
+    flex-wrap: nowrap;
+  }
+.logo {
+  width: 50px;
+  height: 50px;
+  margin-left: 15px;
+}
+
+.logoimage {
+  width: 70px;
+  height: 50px;
+  border-radius: 20px;
+}
+
+.subnav {
+  display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: fixed;
+  top: 50px;
+  right: 0;
+  width: 55%;
+  min-height: fit-content;
+  background-color: rgba(44, 62, 80, 0.95); 
+  padding: 20px 20px;
+  z-index: 998;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box; /*includes padding in width & height */
+}
+.subnav {
+  height: 70%; /* toogle click sub nav part height */
+}
+.subnav {
+  transition: transform 0.4s ease-in-out;
+  transform: translateX(100%);
+}
+
+.menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+  transform: translateX(0);
+}
+
+
+  .menu-icon {
+    display: block;
+    font-size: 24px;
+    margin-right: 20px;
+  }
+
+ .menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+}
+
+.subnav ul {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subnav ul li {
+  margin: 8px 0;
+}
+
+.subnav ul li a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+  ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+/*Media query for laptop and laptop large screens */
+@media screen and (min-width: 1024px) {
+
+  .menu-icon {
+    display: none !important;
+  }
+
+  .menu-checkbox {
+    display: none !important;
+  }
+.navigationbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+  .subnav {
+    display: flex;
+    position: static;
+    height: auto;
+    background: none;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 0;
+  }
+
+  .subnav ul {
+    flex-direction: row;
+    height: 50px;
+    background: none;
+    
+    padding: 0;
+  }
+
+  .subnav ul li {
+    margin: 0 10px;
+  }
+
+  .link {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  .link:hover {
+    background-color: #3498db;
+    color: black;
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+}

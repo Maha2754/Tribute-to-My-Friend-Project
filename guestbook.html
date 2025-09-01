@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./guestbook.css" type="text/css">
+  <title>Tribute My Friend</title>
+</head>
+
+<body>
+  <div class="overall-container">
+    <nav class="navigationbar">
+      <div class="logo">
+        <img src="./logo1.jpg" alt="logo" class="logoimage">
+      </div>
+      <input type="checkbox" id="menu-toggle" class="menu-checkbox" />
+      <label for="menu-toggle" class="menu-icon" style="color:white;">☰</label>
+      <div class="subnav">
+        <ul>
+          <li><a href="./index.html" class="link">🏠 Home</a></li>
+          <li><a href="./memories.html" class="link">💫 Memories</a></li>
+          <li><a href="./qualities.html" class="link">🌸 Qualities</a></li>
+          <li><a href="./gallery.html" class="link">📸 Gallery</a></li>
+          <li><a href="./thankyou.html" class="link">💌 Thank You</a></li>
+          <li><a href="./guestbook.html" class="link">✍️ Guestbook</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="book">
+      <input type="radio" name="page" id="p1" checked>
+      <input type="radio" name="page" id="p2">
+      <input type="radio" name="page" id="p3">
+      <input type="radio" name="page" id="p4">
+      <input type="radio" name="page" id="p5">
+
+      <div class="main-cover" id="mainCover">
+        <div class="cover-card" onclick="document.getElementById('mainCover').style.display='none'">
+          <h1>🌸Two Strangers Become a Close Friend🌸</h1>
+          <p>Click to Open the Book</p>
+        </div>
+      </div>
+
+      <!-- Page 1 & 2 -->
+      <div class="spread spread1">
+        <label class="page left" for="p3">
+          <img src="./book1.jpg" alt="Memory 1">
+        </label>
+        <label class="page right" for="p2">
+          <div class="text">
+            <h2>👩‍🎓 First Meet</h2>
+            <p>We first met in college, but not on the very first day. She was a late entry, joining after four months.
+              When I first spoke to her, I honestly thought she might be a bit rugged or tough. But as days passed, I
+              realized how wrong I was. Behind that first impression was a kind, sweet-hearted girl. Slowly, we began
+              talking more, sharing moments and stories. By the time I entered my second year, we had become close
+              friends. Our bond grew naturally, built on understanding and genuine care. That unexpected friendship
+              became one of the most special in my life.</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Page 3 & 4 -->
+      <div class="spread spread2">
+        <label class="page left" for="p4">
+          <img src="./book2.jpg" alt="Memory 2">
+        </label>
+        <label class="page right" for="p3">
+          <div class="text">
+            <h2>👭 First Outing</h2>
+            <p>One day, we went on our first outing together, and it turned out to be one of the best days. We laughed,
+              explored, and created beautiful memories. After that, our outings became more frequent, and each one
+              brought us closer. She always made sure I was safe and happy, always protecting me like a true friend.
+              This special photo was taken at her friend house — a place where I felt warmth and comfort. Over time, she
+              became more than just a friend. She became a part of my life, someone I deeply value and can never imagine
+              life without.</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Page 5 & 6 -->
+      <div class="spread spread3">
+        <label class="page left" for="p3">
+          <img src="./book3.jpg" alt="Memory 3">
+        </label>
+        <label class="page right" for="p4">
+          <div class="text">
+            <h2>🙈 Funny Movement</h2>
+            <p>One day, our class gathered to celebrate our sir's send-off function. It was a joyful and emotional
+              moment for all of us. We decorated the place, brought a cake, and surprised our sir. During the
+              cake-cutting, things turned fun and wild. My friend and I ended up with cake all over our faces — it was
+              hilarious! Everyone laughed, and that moment was filled with pure happiness. That picture was captured on
+              that special day, freezing our silly, sweet memory forever. It was one of the funniest, most heartwarming
+              moments we shared, and I’ll never forget it.</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- page 7 & 8 -->
+      <div class="spread spread4">
+        <label class="page left" for="p4">
+          <img src="./book4.jpg" alt="Memory 5">
+        </label>
+        <label class="page right" for="p5">
+          <div class="text">
+            <h2>❤️ Heart Felt</h2>
+            <p>One day, our college organized a beautiful Women’s Day celebration. The entire atmosphere was filled with
+              energy and joy. My friend and I were so excited we danced together, laughed, and truly enjoyed the moment.
+              During that celebration, we took a special picture it captured only our hands, holding tightly. That photo
+              means a lot to me. It reminds me of her support and the strength of our bond. Like the quote says, "A true
+              friend reaches for your hand and touches your heart." That day, our friendship felt stronger than ever
+              full of warmth and care.</p>
+          </div>
+        </label>
+      </div>
+      <!-- page 9 & 10 -->
+      <div class="spread spread5">
+        <label class="page left" for="p4">
+          <img src="./book5.jpg" alt="Memory 5">
+        </label>
+        <label class="page right" for="p5">
+          <div class="text">
+            <h2>🌟 The End</h2>
+            <p>Thank you for everything, my dear friend. You’ve filled my life with laughter, love, and unforgettable
+              memories. Whether it was that perfect outing, our funny cake-covered faces at the farewell, or dancing
+              together on Women’s Day every moment with you became a cherished story in my heart. You protected me,
+              stood by me, and showed me what true friendship feels like. Holding your hand in that photo symbolized so
+              much comfort, trust, and care. I’m truly blessed to have you in my life. Thank you for being my constant
+              happiness.</p>
+          </div>
+        </label>
+      </div>
+
+      <div class="dot-indicators">
+        <label for="p1" class="dot"></label>
+        <label for="p2" class="dot"></label>
+        <label for="p3" class="dot"></label>
+        <label for="p4" class="dot"></label>
+        <label for="p5" class="dot"></label>
+
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+
+</html>

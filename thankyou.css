@@ -1,0 +1,293 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+.overall-container {
+    width: 100%;
+    height: 620px;
+    background: linear-gradient(135deg, darkblue, #3498db, darkblue);
+    background-size: 200% 200%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navigationbar {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #2c3e50, #3498db, darkblue, #2c3e50, #3498db, darkblue);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    position: fixed;
+    top: 0px;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.menu-checkbox {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+  margin-right: 20px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: white;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+
+ul {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: row;
+    list-style: none;
+    padding: 0;
+}
+
+.subnav {
+    width: 90%;
+    height: 50px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.navigationbar:hover {
+    background-size: 200% 200%;
+    animation: flow 50s ease infinite;
+    color: #ffffff;
+}
+
+.link:hover {
+    color: black;
+    background-color: #3498db;
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+.navigationbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.logo {
+    width: 100px;
+    height: 50px;
+    margin-left: 30px;
+}
+
+.logoimage {
+    width: 100px;
+    height: 50px;
+    border-radius: 20px;
+}
+
+@keyframes flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+.thankyou-section {
+    width: 100%;
+    height: 620px;
+    position: relative;
+    top: 50px; /* offset for fixed nav */
+    overflow: hidden;
+}
+
+
+
+.sky {
+    background: radial-gradient(circle at bottom, #00111a, #000);
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.thankyou-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    padding: 20px;
+    z-index: 10;
+}
+
+.thankyou-box h1 {
+    font-size: 3rem;
+    color: #ffccff;
+    text-shadow: 0 0 10px #fff;
+}
+
+.star-btn {
+    font-size: 2rem;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.3s;
+}
+
+.star-btn:hover {
+    transform: scale(1.3);
+}
+
+.message-box {
+    margin-top: 20px;
+    color: #ffffcc;
+    font-size: 1.2rem;
+    min-height: 80px;
+}
+
+.message {
+    display: none;
+}
+
+#msg1:checked ~ .star-btn[for="msg1"] ~ .message-box #message1,
+#msg2:checked ~ .star-btn[for="msg2"] ~ .message-box #message2,
+#msg3:checked ~ .star-btn[for="msg3"] ~ .message-box #message3 {
+    display: block;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Shooting Star Animation setting part */
+.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px white;
+    animation: shoot 5s linear infinite;
+}
+
+.star1 { top: 20%; left: 80%; animation-delay: 0s; }
+.star2 { top: 40%; left: 70%; animation-delay: 1s; }
+.star3 { top: 60%; left: 60%; animation-delay: 2s; }
+
+@keyframes shoot {
+    0% {transform: translate(0, 0) scale(1);}
+    100% {transform: translate(-600px, 300px) scale(0);}
+}
+@media screen and (max-width: 768px) {
+    
+   .navigationbar {
+    flex-wrap: nowrap;
+  }
+.logo {
+  width: 50px;
+  height: 50px;
+  margin-left: 15px;
+}
+
+.logoimage {
+  width: 70px;
+  height: 50px;
+  border-radius: 20px;
+}
+
+.subnav {
+  display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: fixed;
+  top: 50px;
+  right: 0;
+  width: 55%;
+  min-height: fit-content;
+  background-color: rgba(44, 62, 80, 0.95);
+  padding: 20px 20px;
+  z-index: 998;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box; /*includes padding in width & height */
+}
+.subnav {
+  height: 70%; /* toogle click sub nav part height */
+}
+.subnav {
+  transition: transform 0.4s ease-in-out;
+  transform: translateX(100%);
+}
+
+.menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+  transform: translateX(0);
+}
+
+
+  .menu-icon {
+    display: block;
+    font-size: 24px;
+    margin-right: 20px;
+  }
+
+ .menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+}
+
+.subnav ul {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subnav ul li {
+  margin: 8px 0;
+}
+
+.subnav ul li a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+  ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+    
+.overall-container{
+    width:100%;
+    height:fit-content;
+}
+.thankyou-section {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    top:50px;
+}
+}
+
+

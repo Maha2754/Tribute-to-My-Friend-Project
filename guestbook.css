@@ -1,0 +1,682 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+.overall-container {
+    width: 100%;
+    height: 620px;
+    background: linear-gradient(135deg, darkblue, #3498db, darkblue);
+    background-size: 200% 200%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navigationbar {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, #2c3e50, #3498db, darkblue, #2c3e50, #3498db, darkblue);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    position: fixed;
+    top: 0px;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+ul {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: row;
+    list-style: none;
+    padding: 0;
+}
+
+.subnav {
+    width: 90%;
+    height: 50px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.navigationbar:hover {
+    background-size: 200% 200%;
+    animation: flow 50s ease infinite;
+    color: #ffffff;
+}
+
+.link:hover {
+    color: black;
+    background-color: #3498db;
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+.navigationbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.logo {
+    width: 100px;
+    height: 50px;
+    margin-left: 30px;
+}
+
+.logoimage {
+    width: 100px;
+    height: 50px;
+    border-radius: 20px;
+}
+
+@keyframes flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+body {
+  margin: 0;
+  background: linear-gradient(to right, #0072ff, #00c6ff);
+  font-family: 'Georgia', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+/* Main cover card style */
+.main-cover {
+    position: fixed; /* Main cover is fixed  */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #0072ff, #00c6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999; /* the z-index is used to The back book going to under the main cover */
+}
+
+.cover-card {
+    background: white;
+    padding: 40px 60px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    cursor: pointer;
+    animation: pop 1s ease;
+}
+
+.cover-card h1 {
+    font-size: 30px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+
+.cover-card p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* main-cover animation to click the main-cover to open the book */
+@keyframes pop {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.book {
+  width: 800px;
+  height: 500px;
+  position: relative;
+  perspective: 2000px;
+}
+
+/* Hide all spreads by default */
+.spread {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  top:30px;
+}
+
+/* Show based on radio button */
+#p1:checked ~ .spread1,
+#p2:checked ~ .spread2,
+#p3:checked ~ .spread3,
+#p4:checked ~ .spread4,
+#p5:checked ~ .spread5 {
+  display: flex;
+}
+
+
+.page {
+  width: 50%;
+  height: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  background-color: #fffbe6;
+  padding: 30px;
+}
+
+.page.left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #aaa;
+}
+
+.page.right .text {
+  color: #333;
+}
+
+.page.right h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.page.right p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #444;
+  text-align: justify;
+}
+.dot-indicators {
+    position: absolute;
+    top:510px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border: 2px solid #555;
+}
+
+/* Active dots */
+#p1:checked ~ .dot-indicators label[for="p1"],
+#p2:checked ~ .dot-indicators label[for="p2"],
+#p3:checked ~ .dot-indicators label[for="p3"],
+#p4:checked ~ .dot-indicators label[for="p4"],
+#p5:checked ~ .dot-indicators label[for="p5"]
+
+{
+    background: #222;
+}
+
+input[type="radio"] {
+    display: none;
+}
+.end-cover {
+    position: absolute;
+    width: 800px;
+    height: 500px;
+    background: #fffbe6;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    top: 0;
+    left: 0;
+}
+
+#p5:checked ~ .end-cover {
+    display: flex;
+}
+
+.end-content h1 {
+    font-size: 36px;
+    color: #0072ff;
+    margin-bottom: 20px;
+}
+
+.end-content p {
+    font-size: 20px;
+    color: #333;
+    padding: 0 30px;
+}
+.menu-checkbox {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+  margin-right: 20px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  color: white;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+/* Tablet + Mobile View */
+@media screen and (min-width: 300px) and (max-width: 580px) {
+        
+   .navigationbar {
+    flex-wrap: nowrap;
+  }
+.logo {
+  width: 50px;
+  height: 50px;
+  margin-left: 15px;
+}
+
+.logoimage {
+  width: 70px;
+  height: 50px;
+  border-radius: 20px;
+}
+
+.subnav {
+  display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: fixed;
+  top: 50px;
+  right: 0;
+  width: 55%;
+  min-height: fit-content;
+  background-color: rgba(44, 62, 80, 0.95); 
+  padding: 20px 20px;
+  z-index: 998;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box; /*includes padding in width & height */
+}
+.subnav {
+  height: 70%; /* toogle click sub nav part height */
+}
+.subnav {
+  transition: transform 0.4s ease-in-out;
+  transform: translateX(100%);
+}
+
+.menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+  transform: translateX(0);
+}
+
+
+  .menu-icon {
+    display: block;
+    font-size: 24px;
+    margin-right: 20px;
+  }
+
+ .menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+}
+
+.subnav ul {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subnav ul li {
+  margin: 8px 0;
+}
+
+.subnav ul li a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+  ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+.book{
+  margin-bottom:40px;
+}
+
+   .book {
+    height: auto;
+    perspective: none; /* remove 3D effect */
+  }
+.page.left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* push image to top */
+    padding: 0; /* remove padding that causes gap */
+    height: auto; /* let it fit content */
+    background: none; /* remove blue if not needed */
+  }
+
+  .page.left img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .book {
+    display: block; /* stack pages vertically */
+    margin: 0;
+    padding: 0;
+  }
+
+  .spread {
+    position: static; /* remove top left offsets */
+    margin: 0;
+    padding: 0;
+  }
+
+  .page {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .page.left,
+  .page.right {
+    display: block;
+    background: none; /* optional: remove blue fill */
+  }
+
+  .page img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* Each spread stacked vertically */
+  .spread {
+    flex-direction: column;
+    height: auto;
+    box-shadow: none;
+    border-radius: 0;
+    margin-top:30px;
+  }
+
+  .page.left img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+    margin-top:30px;
+  }
+  
+
+  /* Right page (text) full width */
+  .page.right {
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    background-color: #fffbe6;
+  }
+
+  .page.right h2 {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .page.right p {
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: justify;
+  }
+  /* Cover card fills screen */
+  .main-cover {
+    top: 0;
+    height: 100%;
+  }
+ 
+.book{
+  margin-bottom:40px;
+}
+   .book {
+    width: 100%;
+    height: auto;
+    perspective: none; /* remove 3D effect */
+  }
+.page.left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* push image to top */
+    padding: 0; /* remove padding that causes gap */
+    height: auto; /* let it fit content */
+    background: none; /* remove blue if not needed */
+  }
+
+  .page.left img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .book {
+    display: block; /* stack pages vertically */
+    margin: 0;
+    padding: 0;
+  }
+
+  .spread {
+    position: static; /* remove top/left offsets */
+    margin: 0;
+    padding: 0;
+  }
+
+  .page {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .page.left,
+  .page.right {
+    display: block;
+    background: none; /* optional: remove blue fill */
+  }
+
+  .page img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* Each spread stacked vertically */
+  .spread {
+    flex-direction: column;
+    height: auto;
+    box-shadow: none;
+    border-radius: 0;
+    margin-top:30px;
+  }
+
+  .page.left img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+    margin-top:30px;
+  }
+  .book{
+    margin-top:250px;
+  }
+  
+
+  /* Right page (text) full width */
+  .page.right {
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    background-color: #fffbe6;
+  }
+
+  .page.right h2 {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .page.right p {
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: justify;
+  }
+
+ .dot-indicators {
+  position: fixed;
+  bottom: 10px; /* adjust gap from bottom */
+  left: 50%;
+  transform: translateX(-50%); /* center horizontally */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto; /* only as wide as dots */
+  z-index: 1000;
+}
+
+.dot-indicators .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 4px;
+}
+
+  /* Cover card fills screen */
+  .main-cover {
+    top: 0;
+    height: 100%;
+  }
+}
+@media screen and (min-width: 581px) and (max-width: 780px){
+  .navigationbar {
+    flex-wrap: nowrap;
+  }
+.logo {
+  width: 50px;
+  height: 50px;
+  margin-left: 15px;
+}
+
+.logoimage {
+  width: 70px;
+  height: 50px;
+  border-radius: 20px;
+}
+
+.subnav {
+  display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: fixed;
+  top: 50px;
+  right: 0;
+  width: 55%;
+  min-height: fit-content;
+  background-color: rgba(44, 62, 80, 0.95); /* Full background */
+  padding: 20px 20px;
+  z-index: 998;
+  box-shadow: -4px 0 10px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box; /*includes padding in width/height */
+}
+.subnav {
+  height: 70%; /*toogle click sub nav part height  */
+}
+.subnav {
+  transition: transform 0.4s ease-in-out;
+  transform: translateX(100%);
+}
+
+.menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+  transform: translateX(0);
+}
+
+
+  .menu-icon {
+    display: block;
+    font-size: 24px;
+    margin-right: 20px;
+  }
+
+ .menu-checkbox:checked + .menu-icon + .subnav {
+  display: flex;
+}
+
+.subnav ul {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subnav ul li {
+  margin: 8px 0;
+}
+
+.subnav ul li a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+  ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .page.right p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #444;
+  text-align: justify;
+}
+}
+
+
+
+
+
